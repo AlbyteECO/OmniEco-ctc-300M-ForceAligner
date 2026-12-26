@@ -1,2 +1,233 @@
-# OmniEco-ctc-300M-ForceAligner
-Multilingual CTC forced aligner (45 target langs, 1,600+ preserved, OOV=0, ONNX FP16/INT8, subset-column wrapper). Built by AlbyteEco &amp; Gemini Helium.
+---
+license: apache-2.0
+library_name: transformers
+base_model: Cis-Labs/omniasr-ctc-300m-forced-aligner
+datasets:
+  - google/fleurs
+  - openslr/openslr
+  - facebook/multilingual_librispeech
+  - facebook/omnilingual-asr-corpus
+language:
+  - id
+  - jv
+  - ms
+  - su
+  - en
+  - es
+  - pt
+  - fr
+  - de
+  - it
+  - nl
+  - pl
+  - ru
+  - uk
+  - sv
+  - nb
+  - da
+  - fi
+  - ro
+  - cs
+  - el
+  - zh
+  - yue
+  - ja
+  - ko
+  - vi
+  - th
+  - tl
+  - ceb
+  - hi
+  - bn
+  - ur
+  - pa
+  - mr
+  - te
+  - ta
+  - gu
+  - ar
+  - tr
+  - fa
+  - he
+  - sw
+  - ha
+  - yo
+  - af
+  - uz
+tags:
+  - forced-alignment
+  - ctc
+  - wav2vec2
+  - multilingual
+  - onnx
+  - fp16
+  - int8
+  - audio
+pipeline_tag: automatic-speech-recognition
+---
+
+# OmniEco-ctc-300M-ForceAligner (v1.0)
+
+**OmniEco-ctc-300M-ForceAligner** is a production-hardened multilingual CTC forced-alignment model fine-tuned from [`Cis-Labs/omniasr-ctc-300m-forced-aligner`](https://huggingface.co/Cis-Labs/omniasr-ctc-300m-forced-aligner) (based on Meta `facebook/omniASR-CTC-300M`, Apache-2.0).
+
+Built to expand accuracy across **45 target languages** (with strong Indonesian, Javanese, Sundanese, Malay, CJK, and Thai coverage) and **robustness under noisy real-world audio**, while **preserving all 1,600+ native languages** and shipping optimized **ONNX FP16 (`622.3 MB`)** and **ONNX INT8 (`312.6 MB`)** artifacts plus a **subset-column emission wrapper (`99.82%` RAM reduction)**.
+
+## Key Improvements Over Base (`Cis-Labs`)
+
+- **Zero OOV** across all **45 holdout languages** and Thai/expressive probes (`vocab_size: 10,288 → 10,301`, adding 3 missing Thai vowels `ิ`, `ุ`, `๊` and 9 expressive/dialogue punctuation symbols `‚`, `‛`, `『`, `〖`, `〗`, `⟨`, `⟩`, `‽`, `⁇`).
+- **-16.2% mean clean CER** across 45 holdout languages (`0.1099 → 0.0921`), and **-27.9% mean CER** across the 12-language core suite (`0.1224 → 0.0882`) on ONNX FP32/FP16.
+- **Better at every noise level (`30 dB` down to `5 dB` SNR):** CER drops **7.1% – 23.6%** relative to Base across all 7 tested SNR conditions.
+- **Faster & smaller deployment:**
+  - `ONNX FP16`: **`622.3 MB`** (`-50%` size), **`0.00 ms` boundary drift vs FP32**, **`1.20×` faster** than Base PyTorch on CPU.
+  - `ONNX INT8`: **`312.6 MB`** (`-74.9%` size), **`2.68 ms` boundary drift vs FP32**, **`-27.2%` CER vs Base**.
+  - Subset-column wrapper (`omnieco_align_wrapper.py`): **`7,073.1 MB → 13.0 MB`** for 1-hour FP32 emissions (**`-99.82%` RAM**, `max_abs_diff = 1.91e-06`).
+
+---
+
+## Model Specifications
+
+| Property | Value |
+| --- | --- |
+| Architecture | `Wav2Vec2ForCTC` (24 Transformer layers, 7 CNN conv layers) |
+| Parameters | `325,983,920` (`4,210,176` CNN encoder, unfrozen during Stage 3) |
+| Frame Stride | `20 ms / frame` (`conv_stride: [5,2,2,2,2,2,2]` at `16 kHz` mono) |
+| Vocabulary | `10,301` tokens (`pad/blank = 0`, `eos = 2`, `<unk> = 3`, `|` = `4`, `do_lower_case = false`) |
+| Training Augmentation | `70%` clean / `30%` on-the-fly Gaussian noise (`SNR 10–20 dB`) + gain jitter (`0.85×–1.15×`) |
+| License | Apache-2.0 (see `LICENSE` and `NOTICE` for dataset attributions) |
+
+---
+
+## Training Dataset (`46.76 GB` FLAC — Food-Grade `Diamond + Gold` Only)
+
+Every clip was filtered at 16 kHz mono through strict audio/text QC (`omnieco/lib/text_norm.py` + `quality_grader.py`): **only `Diamond` (90–100, OOV=0, clip=0) and `Gold` (75–89)** were kept. **`227,076` `Silver + Bronze` clips were dropped.** Deterministic SHA-256 sentence-grouped splitting ensured **`0` cross-split leakage**.
+
+| Shard | Source | License | `Diamond + Gold` Kept | `Silver + Bronze` Dropped | FLAC Size |
+| --- | --- | --- | ---: | ---: | ---: |
+| `indo`, `eastasia`, `south-mena`, `eu-af` | `google/fleurs` (45 langs) + `OpenSLR SLR44` (Sundanese) | CC-BY-4.0 / CC-BY-SA-4.0 | `87,125` | `80,900` | `13,669.6 MB` |
+| `indo-jumbo` | `OpenSLR SLR35` (jv `0..5,7`) + `SLR36` (su `0..4`) | CC-BY-SA-4.0 | `116,567` | `33,218` | `10,796.5 MB` |
+| `indo-jumbo-p2` | `OpenSLR SLR35` (jv `6,8..f`) + `SLR36` (su `5..8`) | CC-BY-SA-4.0 | `119,207` | `39,279` | `11,004.2 MB` |
+| `mls-eu` | `facebook/multilingual_librispeech` (7 EU langs) | CC-BY-4.0 | `56,000` | `56,059` | `11,032.5 MB` |
+| `omni-meta` | `facebook/omnilingual-asr-corpus` (22 regional langs/dialects) | CC-BY-4.0 | `1,513` | `17,620` | `253.3 MB` |
+| **Total** | **8/8 Shards Verified** | — | **`380,412`** | **`227,076`** | **`46.76 GB`** |
+
+---
+
+## Training Pipeline & Convergence (2× Tesla T4 DDP)
+
+1. **LR Sweep (`albyte/omnieco-s3-lr-sweep` v5):** Tested `5e-6`, `1e-5`, and `2e-5` (differential LR: `0.2×` CNN / `1.0×` Body / `3.0×` Head). Winner: **`lr_base = 2e-5`** (`pre_eval_loss: 0.4704 → 0.4618`).
+2. **Stage 3 Engine (`v6 T4×2 PCIe Turbo`):** `DynamicDurationBatchSampler` (`--max-batch-sec 50`, `--max-items-per-batch 16`), `gradient_as_bucket_view=True`, `bucket_cap_mb=64`, `fp16_compress_hook`, `no_sync()`, `layerdrop=0.0`, `mask_time_prob=0.02`, `AdamW(fused=True)`, `fp16` autocast + SDPA.
+3. **Part 1 (`indo`, `eastasia`, `indo-jumbo`, `omni-meta` — `140,525` unique clips, `lr=2e-5`, `3.15h`, `0.206 steps/sec`):**
+   - `val_loss`: **`0.4156 → 0.2774 → 0.2446 → 0.2227 → 0.2070 → 0.1999 → 0.1986`** (`cross_split_leaks_fixed: 0`).
+4. **Part 2 v2 (`south-mena`, `eu-af`, `indo-jumbo-p2`, `mls-eu` — `239,887` unique clips, `lr=1.5e-5`, `8.02h`, `0.183 steps/sec`):**
+   - `val_loss` fell monotonically at **every single evaluation (13/13)**: **`0.2593 → 0.2282 → 0.2185 → 0.2175 → 0.2096 → 0.2056 → 0.2029 → 0.1993 → 0.1982 → 0.1951 → 0.1923 → 0.1910 → 0.1904 → 0.1903`** (`cross_split_leaks_fixed: 0`).
+
+![Stage 3 Validation Loss Convergence](assets/val_loss_curve.png)
+
+---
+
+## Verified Benchmark Results
+
+### A. 45-Language Holdout & 6-Level Noise Ladder (`T4 fp16`, `0%` Train Leak)
+
+| Metric | `Cis-Labs Base` | **`OmniEco-FA-Part2-v2`** |
+| --- | ---: | ---: |
+| `vocab_size` | `10,288` | **`10,301`** |
+| `total_oov` (45 languages) | `4` (Thai `4`) | **`0`** |
+| `probe_oov` (Thai + `『‽』`) | `3` | **`0`** |
+| `mean_clean_cer` (45 languages) | `0.1099` | **`0.0921` (`-16.2%`)** |
+| `mean_blank_ratio` | `0.7504` | `0.7516` |
+| `mean_noisy_drift_ms` | **`2.94 ms`** | `4.11 ms` |
+| Speed (`ms / audio-sec`, T4 `fp16`) | `4.36 ms` (`RTF 0.0044`) | **`3.73 ms` (`RTF 0.0037`)** |
+
+| Noise Level (SNR) | `Base CER` | **`OmniEco CER`** | Relative Delta |
+| --- | ---: | ---: | ---: |
+| `clean` (`∞ dB`) | `0.1099` | **`0.0921`** | `-16.2%` |
+| `mini` (`30 dB`) | `0.1332` | **`0.1017`** | `-23.6%` |
+| `tiny` (`25 dB`) | `0.1350` | **`0.1062`** | `-21.3%` |
+| `low` (`20 dB`) | `0.1389` | **`0.1082`** | `-22.1%` |
+| `medium` (`15 dB`) | `0.1580` | **`0.1217`** | `-23.0%` |
+| `high` (`10 dB`) | `0.1933` | **`0.1489`** | `-23.0%` |
+| `extreme` (`5 dB` OOD) | `0.2165` | **`0.2011`** | `-7.1%` |
+
+![6-Level Noise Robustness Ladder](assets/noise_ladder_cer.png)
+
+Notable per-language CER improvements (Base → OmniEco): `yue` (`0.5918 → 0.1224`), `zh` (`0.5946 → 0.1351`), `th` (`0.2941 → 0.1912`, OOV `4 → 0`), `el` (`0.1880 → 0.1429`), `ko` (`0.0278 → 0.0000`), `su` (`0.0208 → 0.0000`), `pt` (`0.0506 → 0.0253`), `hi` (`0.0682 → 0.0455`), `ms` (`0.0405 → 0.0270`).
+
+### B. ONNX Export & Multi-Backend CPU Verification (`12` Languages: `id, jv, ms, su, en, th, ja, ko, zh, hi, ar, es`)
+
+| Model | Size | `mean_cer` | `OOV` | `NaN` | `drift vs FP32` | `mean_rtf` (CPU) | `batch=2` Check |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `Cis-Labs Base` (PyTorch FP32) | `~1,244 MB` | `0.1224` | `4` | — | — | `0.3849` | — |
+| `OmniEco ONNX FP32` | `1,244.0 MB` | **`0.0882`** | **`0`** | `0` | `0.00 ms` | **`0.3073`** | PASS `[2, 149, 10301]` |
+| **`OmniEco ONNX FP16`** (Recommended) | **`622.3 MB`** | **`0.0882`** | **`0`** | `0` | **`0.00 ms`** | **`0.3219`** | PASS `[2, 149, 10301]` |
+| `OmniEco ONNX INT8` (Edge) | **`312.6 MB`** | **`0.0891`** | **`0`** | `0` | **`2.68 ms`** | `0.4067` | PASS `[2, 149, 10301]` |
+
+![Fase 4 Multi-Backend ONNX Comparison](assets/onnx_comparison.png)
+
+**Subset-Column Wrapper Parity:** `max_abs_diff = 1.91e-06` vs full `log_softmax`; 1-hour FP32 emission RAM drops from **`7,073.1 MB → 13.0 MB` (`-99.82%`)**.
+
+---
+
+## Quick Start (ONNX FP16 + Subset-Column Wrapper)
+
+```python
+import numpy as np
+import onnxruntime as ort
+import soundfile as sf
+from transformers import AutoProcessor
+from omnieco_align_wrapper import extract_subset_emissions
+
+proc = AutoProcessor.from_pretrained(".")
+sess = ort.InferenceSession("onnx/model_fp16.onnx", providers=["CPUExecutionProvider"])
+
+wav, sr = sf.read("sample_16k.wav", dtype="float32")
+if wav.ndim > 1:
+    wav = wav.mean(axis=1)
+
+iv = proc.feature_extractor(wav, sampling_rate=16000, return_tensors="np")["input_values"].astype(np.float32)
+logits = sess.run(["logits"], {"input_values": iv})[0][0]  # [T, 10301]
+
+vocab = proc.tokenizer.get_vocab()
+text = "selamat pagi semua"
+token_ids = [vocab.get(ch, 3) for ch in text.lower().replace(" ", "|")]
+sub_log_probs, id_to_col = extract_subset_emissions(logits, token_ids, blank_id=0)
+print(sub_log_probs.shape)  # [T, K] ready for CTC Viterbi forced alignment
+```
+
+---
+
+## Integration (`WhisperX` & `ctc-forced-aligner`) & Integrator Gotchas
+
+- **Audio format:** Input **must be 16 kHz mono**.
+- **Non-Latin scripts (`th`, `hi`, `bn`, `ta`, `ar`, `fa`, `he`, `ru`, `uk`, `el`, `zh`, `yue`, `ja`, `ko`):** Always pass native-script text — **do NOT enable `--romanize`**, which can drift word boundaries by hundreds of milliseconds to seconds.
+- **Chinese & Japanese (`zh`, `yue`, `ja`):** Pass explicit language codes and keep romanization off.
+- **Long recordings (>15–30 seconds):** Segment with VAD first (e.g., Silero VAD) or use `omnieco_align_wrapper.py` to keep 1-hour emission RAM at **`~13 MB`** instead of **`~7 GB`**.
+- **Batched inference:** Pass `attention_mask` when padding multiple utterances (`preprocessor_config.json` includes `return_attention_mask`).
+- **WhisperX example:**
+  ```bash
+  whisperx audio_16k.wav --align_model <your-hf-org>/OmniEco-ctc-300M-ForceAligner --language id
+  ```
+- **`ctc-forced-aligner` example:**
+  ```bash
+  ctc-forced-aligner --audio_path audio_16k.wav --text_path transcript.txt --language ind --alignment_model <your-hf-org>/OmniEco-ctc-300M-ForceAligner
+  ```
+
+---
+
+## Limitations & Transparency
+
+- **Sample size in Fase 3D:** The 45-language holdout evaluated `1` clean `Diamond` clip per language (`n=1`). Aggregate trends (`OOV=0`, `-16.2%` clean CER, `-7%` to `-23.6%` noisy CER) are strong, while per-language deltas on `ja`, `fa`, `vi`, `en`, and `id` carry single-clip variance and warrant larger multi-clip evaluation (`n≥10`/lang).
+- **Human-annotated English `MAE ms`:** Official `TIMIT`/`Buckeye` word-boundary MAE has not yet been benchmarked; timing comparisons currently report frame-exact noise-stability drift (`ms`) and ONNX-vs-FP32 drift (`0.00 ms` FP16, `2.68 ms` INT8).
+- **Noise distribution:** Training used on-the-fly **Gaussian white noise (`SNR 10–20 dB`)** + gain jitter. Real-world music, babble, and cafe noise (e.g., MUSAN) are planned for future iterations.
+- **Language balance:** Javanese (`jv`) and Sundanese (`su`) represent `~46.6%` (`21.80 GB`) of the total Stage 3 corpus due to OpenSLR SLR35/36 availability.
+
+---
+
+## Credits & Acknowledgments
+
+- **Project Author & Lead:** **AlbyteEco / `albyte`**
+- **Engineering, Audit & Release Co-Author:** **Gemini Helium** (pipeline architecture, full DDP v6 hardening, strict `wise-code` audits, Fase 3D/4 benchmarking, ONNX optimization, and documentation).
+- **Upstream Base Model:** [`Cis-Labs/omniasr-ctc-300m-forced-aligner`](https://huggingface.co/Cis-Labs/omniasr-ctc-300m-forced-aligner) & Meta `facebook/omniASR-CTC-300M`.
+- **Datasets:** `google/fleurs` (CC-BY-4.0), `OpenSLR SLR35 / SLR36 / SLR44` (CC-BY-SA-4.0), `facebook/multilingual_librispeech` (CC-BY-4.0), and `facebook/omnilingual-asr-corpus` (CC-BY-4.0).
+
+*Disclaimer: OmniEco is an independent community fine-tune and is **not affiliated with Meta Platforms, Inc. or Cis Labs.***

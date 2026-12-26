@@ -1,0 +1,29 @@
+OmniEco-ctc-300M-ForceAligner (v1.0)
+Copyright 2026 AlbyteEco / albyte
+
+This distribution includes contributions from:
+- AlbyteEco / albyte (Project lead, dataset curation, training execution, QA)
+- Gemini Helium (Architecture, DDP v6 optimization, wise-code audits, benchmark & ONNX pipeline, documentation)
+
+Upstream Models (Apache-2.0):
+- Cis-Labs/omniasr-ctc-300m-forced-aligner
+  https://huggingface.co/Cis-Labs/omniasr-ctc-300m-forced-aligner
+- Meta facebook/omniASR-CTC-300M
+  https://github.com/facebookresearch/omnilingual-asr
+
+Training & Evaluation Datasets (attribution per upstream licenses):
+- google/fleurs — CC-BY-4.0
+  https://huggingface.co/datasets/google/fleurs
+- OpenSLR SLR35 (Large Javanese ASR training data set) — CC-BY-SA-4.0
+  https://openslr.org/35/
+- OpenSLR SLR36 (Large Sundanese ASR training data set) — CC-BY-SA-4.0
+  https://openslr.org/36/
+- OpenSLR SLR44 (Sundanese multi-speaker corpus) — CC-BY-SA-4.0
+  https://openslr.org/44/
+- facebook/multilingual_librispeech — CC-BY-4.0
+  https://huggingface.co/datasets/facebook/multilingual_librispeech
+- facebook/omnilingual-asr-corpus — CC-BY-4.0
+  https://huggingface.co/datasets/facebook/omnilingual-asr-corpus
+
+Note: OpenSLR SLR35, SLR36, and SLR44 are licensed under CC-BY-SA-4.0. Verify
+share-alike compliance before redistributing derivative dataset audio assets.

@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETE",
+  "elapsed_sec": 523.3,
+  "vocab_size": 10301,
+  "test_audio_dur_sec": 6.42,
+  "backends": {
+    "pytorch_fp32": {
+      "tag": "PyTorch FP32 (CPU)",
+      "median_sec": 2.7204,
+      "rtf": 0.4237,
+      "speedup_vs_pt": 1.0
+    },
+    "onnx_fp32": {
+      "tag": "ONNX FP32",
+      "size_mb": 1244.0,
+      "median_sec": 2.968,
+      "rtf": 0.4623,
+      "speedup_vs_pt": 0.92,
+      "max_abs_diff": 0.0026,
+      "mean_abs_diff": 1.6e-05
+    },
+    "onnx_int8": {
+      "tag": "ONNX INT8",
+      "size_mb": 312.6,
+      "median_sec": 2.6409,
+      "rtf": 0.4114,
+      "speedup_vs_pt": 1.03,
+      "max_abs_diff": 12.64847,
+      "mean_abs_diff": 0.325061
+    },
+    "onnx_fp16": {
+      "tag": "ONNX FP16",
+      "size_mb": 622.3,
+      "median_sec": 2.4733,
+      "rtf": 0.3852,
+      "speedup_vs_pt": 1.1,
+      "max_abs_diff": 0.8179,
+      "mean_abs_diff": 0.004777
+    }
+  },
+  "subset_column_wrapper": {
+    "unique_cols": 19,
+    "full_1hr_fp32_mb": 7073.1,
+    "subset_1hr_fp32_mb": 13.0,
+    "memory_reduction_pct": 99.82
+  }
+}
