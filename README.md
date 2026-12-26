@@ -223,6 +223,26 @@ print(sub_log_probs.shape)  # [T, K] ready for CTC Viterbi forced alignment
 
 ---
 
+## Glossary & Naming Conventions (Internal Terms Explained)
+
+To make this release clear to external researchers and engineers, here are the exact definitions behind the project's internal labels:
+
+| Term | Exact Definition |
+| --- | --- |
+| **Food-Grade Filtering** | Our strict dataset quality-control pipeline (`quality_grader.py` + `text_norm.py`) that scores every audio/transcript pair from **0 to 100** using duration, clipping, RMS loudness, SNR estimate, speech activity ratio, plausible characters-per-second (CPS) by script, and OOV ratio. Only the top two tiers enter training. |
+| **`Diamond` (Score 90–100)** | Highest-tier audio/transcript pair with **`OOV = 0`** and **`clipping = 0.0`**, clean SNR, and natural speaking rate. |
+| **`Gold` (Score 75–89)** | High-quality training pair passing every hard gate (`1.0–15.0s`, no heavy clipping, plausible CPS, `OOV <= 2%`) with minor soft penalties (e.g., edge duration or moderate SNR). |
+| **`Silver` (50–74) & `Bronze` (<50 / hard-gate fail)** | Rejected tiers **excluded completely from Stage 3 training** (`227,076` clips dropped). |
+| **`OmniEco-cp1`** | Completed Phase 3B checkpoint (`albyte/omnieco-45lang-phase-3b-gpu`, 45 languages) used as the starting weights for Stage 3 training. |
+| **`Part 1` & `Part 2 v2`** | Two sequential Stage 3 training runs covering all 8 dataset shards (`46.76 GB` FLAC total) within Kaggle's 12-hour session cap. `v2` fixed hyphenated shard filenames (`audio_south-mena.tar`, `audio_eu-af.tar`) and added fail-fast loading. |
+| **`Fase 3D` (Phase 3D)** | Post-training head-to-head benchmark comparing `Cis-Labs Base` vs `OmniEco-FA-Part2-v2` on 45 held-out `Diamond` clips (1 per language, 0% training leakage) plus a 6-level noise ladder. |
+| **`6-Level Noise Ladder`** | Controlled Gaussian white noise evaluation added at exact SNR steps: `mini` (`30 dB`), `tiny` (`25 dB`), `low` (`20 dB`), `medium` (`15 dB`), `high` (`10 dB`), and `extreme` (`5 dB` out-of-distribution). |
+| **`probe_oov`** | Targeted out-of-vocabulary check on 5 edge-case strings: English echo word (`ho-ho-ho-ho!`), Indonesian reduplication (`sama-sama!`), interrobang/ellipsis (`wait... really?!`), Thai vowels (`สวัสดีครับคุณ`), and newly added expressive punctuation (`『halo‽』`). |
+| **`Subset-Column Wrapper`** | `omnieco_align_wrapper.py`, which computes exact `log_softmax` over the full 10,301-token vocabulary first, then retains only the CTC blank column + unique transcript token columns (cutting 1-hour FP32 emission RAM from `7,073.1 MB` to `13.0 MB`). |
+| **`wise-code`** | Internal engineering audit discipline requiring primary-source evidence, explicit `VERIFIED` / `UNVERIFIED` labeling, and fail-fast checks before claiming success. |
+
+---
+
 ## Credits & Acknowledgments
 
 - **Project Author & Lead:** **AlbyteEco / `albyte`**
