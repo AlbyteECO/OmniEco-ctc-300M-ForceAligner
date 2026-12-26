@@ -68,6 +68,9 @@ pipeline_tag: automatic-speech-recognition
 
 # OmniEco-ctc-300M-ForceAligner
 
+> *Built by **AlbyteEco / `albyte`** in collaboration with **Gemini Helium** (training pipeline, DDP v6 hardening, `wise-code` audits, benchmarks, ONNX exports, and release documentation).*
+
+
 **OmniEco-ctc-300M-ForceAligner** is a production-hardened multilingual CTC forced-alignment model fine-tuned from [`Cis-Labs/omniasr-ctc-300m-forced-aligner`](https://huggingface.co/Cis-Labs/omniasr-ctc-300m-forced-aligner) (based on Meta `facebook/omniASR-CTC-300M`, Apache-2.0).
 
 Built to expand accuracy across **45 target languages** (with strong Indonesian, Javanese, Sundanese, Malay, CJK, and Thai coverage) and **robustness under noisy real-world audio**, while **preserving all 1,600+ native languages** and shipping optimized **ONNX FP16 (`622.3 MB`)** and **ONNX INT8 (`312.6 MB`)** artifacts plus a **subset-column emission wrapper (`99.82%` RAM reduction)**.
