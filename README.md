@@ -66,7 +66,7 @@ tags:
 pipeline_tag: automatic-speech-recognition
 ---
 
-# OmniEco-ctc-300M-ForceAligner (v1.0)
+# OmniEco-ctc-300M-ForceAligner
 
 **OmniEco-ctc-300M-ForceAligner** is a production-hardened multilingual CTC forced-alignment model fine-tuned from [`Cis-Labs/omniasr-ctc-300m-forced-aligner`](https://huggingface.co/Cis-Labs/omniasr-ctc-300m-forced-aligner) (based on Meta `facebook/omniASR-CTC-300M`, Apache-2.0).
 
@@ -205,11 +205,11 @@ print(sub_log_probs.shape)  # [T, K] ready for CTC Viterbi forced alignment
 - **Batched inference:** Pass `attention_mask` when padding multiple utterances (`preprocessor_config.json` includes `return_attention_mask`).
 - **WhisperX example:**
   ```bash
-  whisperx audio_16k.wav --align_model <your-hf-org>/OmniEco-ctc-300M-ForceAligner --language id
+  whisperx audio_16k.wav --align_model AlbyteECO/OmniEco-ctc-300M-ForceAligner --language id
   ```
 - **`ctc-forced-aligner` example:**
   ```bash
-  ctc-forced-aligner --audio_path audio_16k.wav --text_path transcript.txt --language ind --alignment_model <your-hf-org>/OmniEco-ctc-300M-ForceAligner
+  ctc-forced-aligner --audio_path audio_16k.wav --text_path transcript.txt --language ind --alignment_model AlbyteECO/OmniEco-ctc-300M-ForceAligner
   ```
 
 ---
@@ -246,7 +246,7 @@ To make this release clear to external researchers and engineers, here are the e
 ## Credits & Acknowledgments
 
 - **Project Author & Lead:** **AlbyteEco / `albyte`**
-- **Engineering, Audit & Release Co-Author:** **Gemini Helium** (pipeline architecture, full DDP v6 hardening, strict `wise-code` audits, Fase 3D/4 benchmarking, ONNX optimization, and documentation).
+- **Engineering, Training & Documentation Co-Author:** **Gemini Helium** — all training pipelines, DDP v6 optimization, `wise-code` audits, Fase 3D/4 benchmarking, ONNX exports, charts, and release documentation in this repository were engineered and authored in collaboration with **AlbyteEco / `albyte`**.
 - **Upstream Base Model:** [`Cis-Labs/omniasr-ctc-300m-forced-aligner`](https://huggingface.co/Cis-Labs/omniasr-ctc-300m-forced-aligner) & Meta `facebook/omniASR-CTC-300M`.
 - **Datasets:** `google/fleurs` (CC-BY-4.0), `OpenSLR SLR35 / SLR36 / SLR44` (CC-BY-SA-4.0), `facebook/multilingual_librispeech` (CC-BY-4.0), and `facebook/omnilingual-asr-corpus` (CC-BY-4.0).
 

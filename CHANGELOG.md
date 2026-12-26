@@ -1,8 +1,8 @@
 # Changelog — OmniEco-ctc-300M-ForceAligner
 
-All notable changes from the upstream base checkpoint to the `v1.0` production release.
+All notable changes from the upstream base checkpoint to the production release.
 
-## v1.0 (2026-12-26)
+## (2026-12-26)
 
 ### Model & Vocabulary
 - Fine-tuned from `Cis-Labs/omniasr-ctc-300m-forced-aligner` (Meta `facebook/omniASR-CTC-300M`, Apache-2.0) via `OmniEco-cp1` (`albyte/omnieco-45lang-phase-3b-gpu`).
