@@ -171,6 +171,29 @@ Notable per-language CER improvements (Base → OmniEco): `yue` (`0.5918 → 0.1
 
 ---
 
+## Default Release: Model Soup (`α = 0.75`)
+
+> **Production weights (`model.safetensors` & `onnx/*.onnx`) now ship with `soup_0.75`**: `W = 0.75 · W_OmniEco + 0.25 · W_Base` across shared backbone + `lm_head[:10288]`, while keeping all 13 newly added Thai/punctuation rows (`lm_head[10288:]`) strictly from `OmniEco` so **`OOV = 0`**.
+
+Full report: [`reports/soup075_release_summary.json`](reports/soup075_release_summary.json) · Sweep: [`reports/soup_sweep_summary.json`](reports/soup_sweep_summary.json) · DoReCo 2.0: [`reports/suite_b_doreco_summary.json`](reports/suite_b_doreco_summary.json)
+
+| Metric | `Cis-Labs Base` | `OmniEco (α=1.00)` | **`OmniEco Default (Soup α=0.75)`** |
+|---|---|---|---|
+| **Suite A** — `MAE end` / `combined` (EN MFA, `n=200`) | `47.40` / `50.80 ms` | `43.86` / `49.05 ms` | **`44.67` / `49.48 ms`** |
+| **Suite A** — `EN CER` / `Catastrophic >200ms` | `0.0414` / `0.54%` | `0.0447` / `0.46%` | **`0.0421` / `0.44%`** |
+| **Suite C** — 45-Lang `Mean CER` (`n=675`, 95% CI) | `0.1087` `[0.100, 0.119]` | `0.0925` `[0.087, 0.099]` | **`0.0879`** `[0.082, 0.094]` (`-19.1%` rel.) |
+| **Suite C** — `OOV` / `W-T-L` vs Base | `35` / — | `0` / `15-5-25` | **`0` / `25-7-13`** |
+| **Suite D** — Pink Noise `30 dB` / `15 dB` / `5 dB` CER | `0.1523` / `0.1704` / `0.2151` | `0.1005` / `0.1130` / `0.1646` | **`0.0982` / `0.1062` / `0.1535`** |
+| **ONNX Runtime** (`FP32` / `FP16` / `INT8`, `batch=2`) | — | `PASS` | **`PASS` (`1243.96` / `622.32` / `312.63 MB`)** |
+
+![Model Soup Sweep Analysis](assets/model_soup_sweep_analysis.png)
+
+### Suite B — DoReCo 2.0 Zero-Shot Transfer (`29` CC-BY-4.0 Corpora, `n=580`)
+
+Source: `KoelLabs/DoReCo` (all 29 corpora unseen in OmniEco 45-lang FT). `Base CER: 0.5670` vs `OmniEco 1.00 CER: 0.5754` (`W/T/L: 12 / 1 / 16`, statistically tied). *Note: millisecond boundary spans await `api.nakala.fr` recovery from HTTP 503.*
+
+![Suite B DoReCo 2.0 Zero-Shot Transfer](assets/suite_b_doreco_cer.png)
+
 ## Official Benchmark Suites (A, C, D, E) & Open-Weight Landscape
 
 Full raw outputs: [`reports/official_bench_summary.json`](reports/official_bench_summary.json) · [`reports/official_suite_e_v3.json`](reports/official_suite_e_v3.json)
