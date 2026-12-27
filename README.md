@@ -171,6 +171,38 @@ Notable per-language CER improvements (Base → OmniEco): `yue` (`0.5918 → 0.1
 
 ---
 
+## Official Benchmark Suites (A, C, D, E) & Open-Weight Landscape
+
+Full raw outputs: [`reports/official_bench_summary.json`](reports/official_bench_summary.json) · [`reports/official_suite_e_v3.json`](reports/official_suite_e_v3.json)
+
+| Suite | Benchmark | Status | Key Result (`Cis-Labs Base` → **`OmniEco`**) |
+|---|---|---|---|
+| **A** | English Word-Boundary vs MFA (`LibriSpeech dev-clean`, `n=200`, `3,955` words, `CC-BY-4.0`) | **`COMPLETE`** | `MAE end: 47.40 → 43.86 ms` (`-3.54 ms`, 95% CI non-overlap) · `MAE boundary: 50.80 → 49.05 ms` · `P@20ms: 24.93% → 27.48%` · `Mean IoU: 0.6110 → 0.6236` |
+| **B** | Multilingual Human Boundary (`DoReCo 2.0 test25`) | `SKIPPED_UNAVAILABLE` | Pending staging from NAKALA / Huma-Num |
+| **C** | 45-Language Diamond Holdout (`n=675`, `15`/lang, 95% bootstrap CI) | **`COMPLETE`** | `Mean CER: 0.1087 → 0.0925` (`-14.9%` rel.) · `OOV: 35 → 0` · `W/T/L: 15 / 5 / 25` (`eps=0.001`) |
+| **D** | 6-Level Ambient `1/f` Pink-Noise Ladder (`16` core langs × `n=3`) | **`COMPLETE`** | CER lower at all 6 levels (`5 dB extreme: 0.2151 → 0.1646`); drift lower at `20–30 dB` (`0.80` vs `1.26 ms` at `30 dB`) |
+| **E** | Live HF Hub + `onnxruntime` + Subset Wrapper Smoke Test | **`COMPLETE`** | `transformers`, `onnxruntime` FP16/INT8, & wrapper all **`PASS`** |
+
+### Suite A — English Word-Boundary Accuracy vs MFA (`LibriSpeech dev-clean`, `n=200`)
+
+![Suite A Official English Boundary Benchmark](assets/official_suite_a_librispeech.png)
+
+### Suite C — 45-Language Statistical Holdout (`n=675`, Honest Per-Language ΔCER)
+
+![Suite C 45-Language Diamond Holdout](assets/official_suite_c_45lang.png)
+
+> **Honest note on `W/T/L: 15 / 5 / 25`**: Aggregate mean CER drops sharply (`0.1087 → 0.0925`, `OOV 35 → 0`) driven by massive gains on `zh` (`0.6118 → 0.1597`), `yue` (`0.6097 → 0.1617`), `th` (`0.2285 → 0.1615`), `su`, `pt`, and `pa`. Mild-to-moderate regressions remain on `ur` (`0.0980 → 0.1527`), `ja` (`0.1837 → 0.2375`), `jv` (`0.0792 → 0.1078`), `vi` (`0.0622 → 0.0902`), `ko` (`0.1185 → 0.1354`), and `id` (`0.0674 → 0.0800`).
+
+### Suite D — 6-Level Ambient `1/f` Pink-Noise Robustness
+
+![Suite D Ambient Pink-Noise Robustness](assets/official_suite_d_pink_noise.png)
+
+### Open-Weight Forced Aligner Landscape (2026)
+
+![Open-Weight Forced Aligner Landscape 2026](assets/open_weight_aligners_landscape.png)
+
+*Note: Scores from different corpora and evaluation protocols are explicitly tagged in the figure and are not directly interchangeable. Only `OmniEco` vs `Cis-Labs Base` share our identical Suite A/C/D harness.*
+
 ## Quick Start (ONNX FP16 + Subset-Column Wrapper)
 
 ```python

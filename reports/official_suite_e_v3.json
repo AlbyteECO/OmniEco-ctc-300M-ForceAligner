@@ -1,0 +1,52 @@
+{
+  "suite": "E",
+  "hf_repo": "AlbyteECO/OmniEco-ctc-300M-ForceAligner",
+  "checks": {
+    "transformers": {
+      "status": "PASS",
+      "shape": [
+        1,
+        149,
+        10301
+      ],
+      "vocab_size": 10301,
+      "elapsed_sec": 20.5
+    },
+    "onnxruntime_hub": {
+      "fp16": {
+        "status": "PASS",
+        "shape": [
+          2,
+          149,
+          10301
+        ],
+        "elapsed_sec": 10.5
+      },
+      "int8": {
+        "status": "PASS",
+        "shape": [
+          2,
+          149,
+          10301
+        ],
+        "elapsed_sec": 6.2
+      },
+      "subset_wrapper": {
+        "status": "PASS",
+        "shape": [
+          149,
+          4
+        ]
+      }
+    },
+    "ctc_forced_aligner_pkg": {
+      "status": "INSTALLED_OK",
+      "detail": "True"
+    },
+    "whisperx_pkg": {
+      "status": "INSTALLED_OK",
+      "detail": "True"
+    }
+  },
+  "status": "COMPLETE"
+}

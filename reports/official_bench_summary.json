@@ -1,0 +1,252 @@
+{
+  "summary": {
+    "schema_version": 1,
+    "suite_statuses": {
+      "A": "COMPLETE",
+      "B": "SKIPPED_UNAVAILABLE",
+      "C": "COMPLETE",
+      "D": "COMPLETE",
+      "E": "COMPLETE"
+    },
+    "suites": {
+      "A": {
+        "status": "COMPLETE",
+        "dataset": "gilkeyio/librispeech-alignments (dev_clean, MFA reference, CC-BY-4.0)",
+        "base": {
+          "n_utterances": 200,
+          "n_words": 3955,
+          "total_oov": 0,
+          "mean_cer": 0.0414,
+          "mae_start_ms": 54.2,
+          "mae_end_ms": 47.4,
+          "mae_boundary_ms": 50.8,
+          "median_boundary_ms": 40.0,
+          "p20_pct": 24.93,
+          "p50_pct": 63.1,
+          "p100_pct": 92.31,
+          "catastrophic_200_pct": 0.54,
+          "start_within_50ms_pct": 55.95,
+          "mean_iou": 0.611,
+          "start_ci95_ms": {
+            "n": 3955,
+            "mean": 54.199747,
+            "ci_lo": 53.281542,
+            "ci_hi": 55.198736
+          },
+          "end_ci95_ms": {
+            "n": 3955,
+            "mean": 47.400759,
+            "ci_lo": 46.156321,
+            "ci_hi": 48.730784
+          }
+        },
+        "candidate": {
+          "n_utterances": 200,
+          "n_words": 3955,
+          "total_oov": 0,
+          "mean_cer": 0.0447,
+          "mae_start_ms": 54.23,
+          "mae_end_ms": 43.86,
+          "mae_boundary_ms": 49.05,
+          "median_boundary_ms": 40.0,
+          "p20_pct": 27.48,
+          "p50_pct": 64.79,
+          "p100_pct": 92.86,
+          "catastrophic_200_pct": 0.46,
+          "start_within_50ms_pct": 56.28,
+          "mean_iou": 0.6236,
+          "start_ci95_ms": {
+            "n": 3955,
+            "mean": 54.230088,
+            "ci_lo": 53.276738,
+            "ci_hi": 55.228887
+          },
+          "end_ci95_ms": {
+            "n": 3955,
+            "mean": 43.860936,
+            "ci_lo": 42.619279,
+            "ci_hi": 45.085272
+          }
+        }
+      },
+      "B": {
+        "status": "SKIPPED_UNAVAILABLE",
+        "reason": "DoReCo 2.0 test25 curated subset from NAKALA/Huma-Num not staged yet."
+      },
+      "C": {
+        "status": "COMPLETE",
+        "n_clips": 675,
+        "n_langs": 45,
+        "win_tie_loss": {
+          "wins": 15,
+          "ties": 5,
+          "losses": 25
+        },
+        "base": {
+          "cer_ci95": {
+            "n": 675,
+            "mean": 0.108662,
+            "ci_lo": 0.0996,
+            "ci_hi": 0.11864
+          },
+          "total_oov": 35,
+          "mean_blank_ratio": 0.7502
+        },
+        "candidate": {
+          "cer_ci95": {
+            "n": 675,
+            "mean": 0.092479,
+            "ci_lo": 0.086455,
+            "ci_hi": 0.099073
+          },
+          "total_oov": 0,
+          "mean_blank_ratio": 0.749
+        },
+        "per_lang_base": {
+          "af": 0.1029,
+          "ar": 0.0879,
+          "bn": 0.106,
+          "ceb": 0.0872,
+          "cs": 0.0653,
+          "da": 0.0798,
+          "de": 0.0656,
+          "el": 0.1336,
+          "en": 0.0465,
+          "es": 0.0478,
+          "fa": 0.0578,
+          "fi": 0.1275,
+          "fr": 0.0506,
+          "gu": 0.0557,
+          "ha": 0.0946,
+          "he": 0.2091,
+          "hi": 0.0892,
+          "id": 0.0674,
+          "it": 0.0576,
+          "ja": 0.1837,
+          "jv": 0.0792,
+          "ko": 0.1185,
+          "mr": 0.0653,
+          "ms": 0.0357,
+          "nl": 0.0882,
+          "no": 0.108,
+          "pa": 0.0857,
+          "pl": 0.0204,
+          "pt": 0.0448,
+          "ro": 0.0335,
+          "ru": 0.0696,
+          "su": 0.0518,
+          "sv": 0.094,
+          "sw": 0.0319,
+          "ta": 0.0839,
+          "te": 0.1095,
+          "th": 0.2285,
+          "tl": 0.0428,
+          "tr": 0.0717,
+          "uk": 0.0532,
+          "ur": 0.098,
+          "vi": 0.0622,
+          "yo": 0.1761,
+          "yue": 0.6097,
+          "zh": 0.6118
+        },
+        "per_lang_cand": {
+          "af": 0.1078,
+          "ar": 0.0888,
+          "bn": 0.0995,
+          "ceb": 0.088,
+          "cs": 0.071,
+          "da": 0.0841,
+          "de": 0.063,
+          "el": 0.1369,
+          "en": 0.0568,
+          "es": 0.047,
+          "fa": 0.0528,
+          "fi": 0.128,
+          "fr": 0.055,
+          "gu": 0.0601,
+          "ha": 0.1059,
+          "he": 0.218,
+          "hi": 0.092,
+          "id": 0.08,
+          "it": 0.0596,
+          "ja": 0.2375,
+          "jv": 0.1078,
+          "ko": 0.1354,
+          "mr": 0.0574,
+          "ms": 0.0382,
+          "nl": 0.0928,
+          "no": 0.1088,
+          "pa": 0.074,
+          "pl": 0.0172,
+          "pt": 0.0338,
+          "ro": 0.036,
+          "ru": 0.067,
+          "su": 0.0362,
+          "sv": 0.088,
+          "sw": 0.0301,
+          "ta": 0.0933,
+          "te": 0.1128,
+          "th": 0.1615,
+          "tl": 0.0553,
+          "tr": 0.0828,
+          "uk": 0.051,
+          "ur": 0.1527,
+          "vi": 0.0902,
+          "yo": 0.186,
+          "yue": 0.1617,
+          "zh": 0.1597
+        }
+      },
+      "D": {
+        "status": "COMPLETE",
+        "noise_type": "ambient_1f_pink_noise_ladder",
+        "base_cer": {
+          "clean": 0.1087,
+          "mini": 0.1523,
+          "tiny": 0.1515,
+          "low": 0.163,
+          "medium": 0.1704,
+          "high": 0.1762,
+          "extreme": 0.2151
+        },
+        "cand_cer": {
+          "clean": 0.0925,
+          "mini": 0.1005,
+          "tiny": 0.1011,
+          "low": 0.1044,
+          "medium": 0.113,
+          "high": 0.1279,
+          "extreme": 0.1646
+        },
+        "base_drift_ms": {
+          "mini": 1.26,
+          "tiny": 1.51,
+          "low": 1.77,
+          "medium": 1.72,
+          "high": 3.0,
+          "extreme": 4.82
+        },
+        "cand_drift_ms": {
+          "mini": 0.8,
+          "tiny": 1.18,
+          "low": 1.72,
+          "medium": 2.77,
+          "high": 4.17,
+          "extreme": 6.29
+        }
+      },
+      "E": {
+        "status": "COMPLETE",
+        "report": "albyte/omnieco-official-suite-e v3 (all PASS)"
+      }
+    }
+  },
+  "base_meta": {
+    "elapsed_sec": 146.3,
+    "device": "cuda:0"
+  },
+  "cand_meta": {
+    "elapsed_sec": 134.6,
+    "device": "cuda:0"
+  }
+}
