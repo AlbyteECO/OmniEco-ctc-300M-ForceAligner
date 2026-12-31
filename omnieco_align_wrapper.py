@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OmniEco Subset-Column Alignment Wrapper (drops 1-hour emission RAM from ~7 GB to 13 MB)."""
+"""OmniEco Subset-Column Alignment Wrapper (reduces *stored output* emission size from ~7 GB to 13 MB; peak RAM still holds full [T, V] logits during log-softmax)."""
 import numpy as np
 
 
