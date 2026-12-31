@@ -338,7 +338,7 @@ def run_model_benchmark(model_dir: str, audio_items: List[Dict[str, Any]], devic
             if idx != blank_id and idx != prev:
                 dedup.append(idx)
             prev = idx
-        decoded = proc.tokenizer.decode(dedup)
+        decoded = proc.tokenizer.decode(dedup, group_tokens=False)
         blank_ratio = float(np.mean(np.asarray(pred_ids) == blank_id))
         return lp, decoded, elapsed, blank_ratio
 
