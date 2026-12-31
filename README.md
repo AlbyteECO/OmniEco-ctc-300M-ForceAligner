@@ -71,9 +71,16 @@ pipeline_tag: automatic-speech-recognition
 > *Built by **AlbyteEco / `albyte`** in collaboration with **Gemini Helium** (training pipeline, DDP v6 hardening, `wise-code` audits, benchmarks, ONNX exports, and release documentation).*
 
 
-**OmniEco-ctc-300M-ForceAligner** is a production-hardened multilingual CTC forced-alignment model fine-tuned from [`Cis-Labs/omniasr-ctc-300m-forced-aligner`](https://huggingface.co/Cis-Labs/omniasr-ctc-300m-forced-aligner) (based on Meta `facebook/omniASR-CTC-300M`, Apache-2.0).
 
-Built to expand accuracy across **45 target languages** (with strong Indonesian, Javanese, Sundanese, Malay, CJK, and Thai coverage) and **robustness under noisy real-world audio**, while **preserving all 1,600+ native languages** and shipping optimized **ONNX FP16 (`622.3 MB`)** and **ONNX INT8 (`312.6 MB`)** artifacts plus a **subset-column emission wrapper (`99.82%` RAM reduction)**.
+> **⚠️ Audit & Known Issues Notice (2026-12-31):**
+> Following an external engineering audit, we fixed and disclosed the following items:
+> 1. **Double-collapse CTC decode bug fixed (`bench_phase4.py`):** `bench_phase4.py` previously called `proc.tokenizer.decode(dedup)` after manual CTC collapsing, which collapsed repeated characters a second time. Now fixed with `group_tokens=False`; **CER numbers produced by `bench_phase4.py` must be re-run before citing.**
+> 2. **Memory claim clarified (`omnieco_align_wrapper.py`):** The `99.82%` reduction (`7,073.1 MB → 13.0 MB`) applies to the **stored output emission tensor**, **not** peak RAM during `extract_subset_emissions` (which still accepts full `[T, V]` logits).
+> 3. **Noisy drift regression & soup note:** `mean_noisy_drift_ms` rose from `2.94 ms` to `4.11 ms` in the reported run; multi-clip re-evaluation across `id`/`jv`/`vi`/`ja`/`ko` and human-labeled boundary suites is recommended prior to production deployment.
+
+**OmniEco-ctc-300M-ForceAligner** is an experimental multilingual CTC forced-alignment model fine-tuned from [`Cis-Labs/omniasr-ctc-300m-forced-aligner`](https://huggingface.co/Cis-Labs/omniasr-ctc-300m-forced-aligner) (based on Meta `facebook/omniASR-CTC-300M`, Apache-2.0).
+
+Built to expand accuracy across **45 target languages** (with strong Indonesian, Javanese, Sundanese, Malay, CJK, and Thai coverage) and **robustness under noisy real-world audio**, while **preserving all 1,600+ native languages** and shipping optimized **ONNX FP16 (`622.3 MB`)** and **ONNX INT8 (`312.6 MB`)** artifacts plus a **subset-column emission wrapper (`99.82%` *stored output* emission reduction; peak RAM still holds full `[T, V]` logits)**.
 
 ## Key Improvements Over Base (`Cis-Labs`)
 
@@ -83,7 +90,7 @@ Built to expand accuracy across **45 target languages** (with strong Indonesian,
 - **Faster & smaller deployment:**
   - `ONNX FP16`: **`622.3 MB`** (`-50%` size), **`0.00 ms` boundary drift vs FP32**, **`1.20×` faster** than Base PyTorch on CPU.
   - `ONNX INT8`: **`312.6 MB`** (`-74.9%` size), **`2.68 ms` boundary drift vs FP32**, **`-27.2%` CER vs Base**.
-  - Subset-column wrapper (`omnieco_align_wrapper.py`): **`7,073.1 MB → 13.0 MB`** for 1-hour FP32 emissions (**`-99.82%` RAM**, `max_abs_diff = 1.91e-06`).
+  - Subset-column wrapper (`omnieco_align_wrapper.py`): **`7,073.1 MB → 13.0 MB`** for 1-hour FP32 emissions (**`-99.82%` stored output tensor**, not peak RAM; `max_abs_diff = 1.91e-06`).
 
 ---
 
